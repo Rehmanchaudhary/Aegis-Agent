@@ -7,7 +7,7 @@ An extensible AI agent that takes a plain-English goal, decides on its own which
 - **Check inbox** — scans Gmail for unread emails
 - **Evaluate a lead** — scores any freelance opportunity (from email or pasted text) against a real project portfolio, estimates a fair rate, flags red flags (vague scope, scam patterns), and picks the most relevant past project as evidence
 - **Draft a proposal** — writes a tailored, non-generic pitch referencing real experience
-- **Log to tracker** — every evaluated lead is saved to `leads_tracker.csv` with fit score, rate, category, and full proposal draft
+- **Log to tracker** — every evaluated lead is saved locally to `leads_tracker.csv` (git-ignored; see `leads_tracker.sample.csv` for the format) with fit score, rate, category, and full proposal draft
 - **Send replies** — only with explicit human approval; never sends autonomously
 
 ## Architecture
@@ -33,7 +33,7 @@ Built on Groq's structured tool-calling (`llama-3.3-70b-versatile`) in a retry-s
 ```bash
 python -m venv venv
 venv\Scripts\activate       # Windows
-pip install groq python-dotenv imapclient
+pip install -r requirements.txt
 ```
 
 Create a `.env` file:
@@ -68,3 +68,23 @@ Example prompts:
 ## Built with
 
 Python · Groq API (Llama 3.3 70B) · IMAP/SMTP · CSV-based tracking
+
+## Example output
+
+```text
+What do you want the agent to do? Evaluate this lead: [job posting text]. Log it as source linkedin.
+Calling tool: process_lead(...)
+Agent response: Fit score 8/10, category AI/Automation, estimated rate $150-300.
+Best matching project: AI Email Automation. Red flags: None.
+A tailored proposal draft was generated and the lead was logged locally.
+```
+
+This is an illustrative example of the output shape, not a recorded client lead.
+
+## Privacy
+
+Real lead data is local only. `leads_tracker.csv` is listed in `.gitignore`; only `leads_tracker.sample.csv`, containing a clearly labelled fake example row, is committed. Never commit a real tracker, inbox contents, or `.env` values.
+
+## Licence
+
+MIT — see [LICENSE](LICENSE).
